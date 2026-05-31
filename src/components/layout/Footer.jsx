@@ -27,21 +27,19 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <Link
-            href="/"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              textDecoration: "none",
-              flexShrink: 0,
-            }}
-          >
-            {/* Replace src with your logo URL */}
-            <div>
-              <Image src="/assets/logo.png" width={100} height={100} alt="HireLoop" />
-            </div>
-            
-            </Link>
+                href="/"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  textDecoration: "none",
+                  flexShrink: 0,
+                }}
+              >
+                <div>
+                  <Image src="/assets/logo.png" width={100} height={100} alt="HireLoop" />
+                </div>
+              </Link>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed max-w-[200px]">
               The AI-native career platform. Built for people who take their work seriously.
@@ -54,7 +52,9 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               {["Job discovery", "Worker AI", "Companies", "Salary data"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="hover:text-white transition-colors duration-200">{item}</a>
+                  <Link href="#" className="hover:text-white transition-colors duration-200">
+                    {item}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -66,7 +66,9 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               {["Help center", "Career library", "Contact"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="hover:text-white transition-colors duration-200">{item}</a>
+                  <Link href="#" className="hover:text-white transition-colors duration-200">
+                    {item}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,7 +80,9 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               {["Brand Guideline", "Newsroom"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="hover:text-white transition-colors duration-200">{item}</a>
+                  <Link href="#" className="hover:text-white transition-colors duration-200">
+                    {item}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -97,14 +101,14 @@ export default function Footer() {
               { icon: <PinterestIcon />, label: "Pinterest" },
               { icon: <LogoLinkedin width={15} height={15} />, label: "LinkedIn" },
             ].map(({ icon, label }) => (
-              <a
+              <Link
                 key={label}
                 href="#"
                 aria-label={label}
                 className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-[#7C3AED] hover:text-white transition-all duration-200"
               >
                 {icon}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -112,8 +116,12 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center gap-4 text-xs text-gray-400">
             <span>Copyright 2026 — Hireloop</span>
             <div className="flex gap-4">
-              <a href="#" className="hover:text-white transition-colors duration-200">Terms & Policy</a>
-              <a href="#" className="hover:text-white transition-colors duration-200">Privacy Guideline</a>
+              <Link href="#" className="hover:text-white transition-colors duration-200">
+                Terms & Policy
+              </Link>
+              <Link href="#" className="hover:text-white transition-colors duration-200">
+                Privacy Guideline
+              </Link>
             </div>
           </div>
         </div>

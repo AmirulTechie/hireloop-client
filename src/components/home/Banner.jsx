@@ -4,6 +4,7 @@ import ArrowsRotateRight from "@gravity-ui/icons/ArrowsRotateRight";
 import Briefcase from "@gravity-ui/icons/Briefcase";
 import MagnifierPlus from "@gravity-ui/icons/MagnifierPlus";
 import Star from "@gravity-ui/icons/Star";
+import Image from "next/image";
 
 const stats = [
   { icon: <ArrowsRotateRight width={22} height={22} />, value: "50K",  label: "Active Jobs" },
@@ -35,14 +36,14 @@ export default function Banner() {
       {/* Soft bottom vignette so stats cards don't clash with globe glow */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"
+        className="absolute bottom-0 inset-x-0 h-40 bg-linear-to-t from-black/80 to-transparent pointer-events-none"
       />
 
       {/* ── All content ─────────────────────────────────────────────────── */}
       <div className="relative z-10 flex flex-col min-h-screen">
 
         {/* Spacer for transparent navbar (~72px) */}
-        <div className="h-[72px] shrink-0" />
+        <div className="h-18 shrink-0" />
 
         {/* ── Hero text block ── */}
         <div className="flex flex-col items-center text-center px-4 pt-10 pb-0">
@@ -61,12 +62,12 @@ export default function Banner() {
           </h1>
 
           {/* Sub */}
-          <p className="text-sm sm:text-[15px] text-gray-400 max-w-[380px] leading-relaxed mb-8">
+          <p className="text-sm sm:text-[15px] text-gray-400 max-w-95 leading-relaxed mb-8">
             HireLoop connects top talent with world-class companies. Browse thousands of curated opportunities and land your next role — faster.
           </p>
 
           {/* Search bar */}
-          <div className="flex items-center w-full max-w-[540px] bg-[#1a1a2a]/80 border border-white/15 backdrop-blur rounded-xl overflow-hidden shadow-lg">
+          <div className="flex items-center w-full max-w-135 bg-[#1a1a2a]/80 border border-white/15 backdrop-blur rounded-xl overflow-hidden shadow-lg">
             {/* Job field */}
             <div className="flex items-center gap-2 flex-1 px-4 py-3 min-w-0">
               <Magnifier width={15} height={15} className="text-gray-500 shrink-0" />
