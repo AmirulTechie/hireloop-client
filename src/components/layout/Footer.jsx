@@ -41,7 +41,7 @@ export default function Footer() {
                 </div>
               </Link>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-[200px]">
+            <p className="text-sm text-gray-400 leading-relaxed max-w-50">
               The AI-native career platform. Built for people who take their work seriously.
             </p>
           </div>
