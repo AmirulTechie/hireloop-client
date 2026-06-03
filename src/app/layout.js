@@ -16,7 +16,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+    <html
+      data-theme="black"
+     lang="en" className={manrope.variable} suppressHydrationWarning>
       <body>
         <Toaster></Toaster>
         {children}

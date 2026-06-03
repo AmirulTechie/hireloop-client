@@ -13,7 +13,7 @@ import ArrowChevronLeft from "@gravity-ui/icons/ArrowChevronLeft";
 import House           from "@gravity-ui/icons/House";
 import Image from "next/image";
 import toast from "react-hot-toast";
-
+import { Briefcase, ChevronDown } from "lucide-react";
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -68,23 +68,22 @@ const handleSubmit = async (e) => {
   const formData = new FormData(e.target);
   const name = formData.get("name");
   const email = formData.get("email");
+  const role = formData.get("role");
   const password = formData.get("password");
   const confirmPassword = formData.get("confirmPassword");
-
   if (password !== confirmPassword) {
     toast.error("Passwords do not match");
     return;
   }
 
-  const { data, error } = await authClient.signUp.email({ name, email, password });
+  const { data, error } = await authClient.signUp.email({ name, email, role, password });
 
   if (error) {
     toast.error(error.message || "Something went wrong. Please try again.");
     return;
   }
-
-  toast.success("Account created! Redirecting to login...");
-  router.push("/login");
+  toast.success("Account created successfully!");
+  router.push("/");
 };
 
   const handleGoogleSignUp = () => {
@@ -222,7 +221,24 @@ const handleSubmit = async (e) => {
                 />
               </div>
             </div>
-
+            {/* Role */}
+<div className="flex flex-col gap-1.5">
+  <label className="text-xs font-medium text-white/60">I am a</label>
+  <div className="flex items-center gap-2 bg-white/5 border border-white/10 focus-within:border-[#7C3AED]/60 focus-within:bg-[#7C3AED]/5 rounded-xl px-4 py-2.5 transition-all">
+    <Briefcase width={15} height={15} className="text-white/30 shrink-0" />
+    <select
+      name="role"
+      required
+      defaultValue="seeker"
+      className="bg-transparent text-sm text-white outline-none w-full appearance-none cursor-pointer [&>option]:bg-[#0a0a0f] [&>option]:text-white"
+    >
+      <option value="" disabled className="text-white/25">Select your role</option>
+      <option value="seeker">Job Seeker</option>
+      <option value="recruiter">Recruiter</option>
+    </select>
+    <ChevronDown width={14} height={14} className="text-white/30 shrink-0 pointer-events-none" />
+  </div>
+</div> 
             {/* Password */}
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium text-white/60">Password</label>

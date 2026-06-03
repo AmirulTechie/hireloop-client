@@ -59,7 +59,7 @@ export default function Navbar() {
   const handleSignOut = async () => {
     await authClient.signOut();
     toast.success("Signed out successfully.");
-    router.push("/");
+    router.push("/login");
   };
 
   const firstName = user?.name?.split(" ")[0] || "User";
